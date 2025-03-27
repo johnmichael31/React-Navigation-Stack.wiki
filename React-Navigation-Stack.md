@@ -337,7 +337,6 @@ export default Updates;
    - `Updates.tsx`  
 2. Ensure that the profile image, updated text, and button modifications are clearly visible in the screenshots.  
 3. Verify that navigation between screens works as expected.  
-4. Submit your screenshots as a `.zip` file or individual images.  
 
-🚀 **Once completed, submit your work before the deadline!**
+
 
