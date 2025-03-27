@@ -81,41 +81,32 @@ In this activity, you will modify the contents of existing screens in a React Na
 ✅ Change the welcome text.  
 ✅ Modify the button text.  
 
-```tsx
-import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { Button, Text } from '@react-navigation/elements';
+import { StyleSheet, View } from 'react-native';
 
-const Home = ({ navigation }) => {
+export function Home() {
   return (
     <View style={styles.container}>
-      {/* TODO: Change the welcome message */}
-      <Text style={styles.title}>Welcome to Your Custom App!</Text>
-
+      <Text>Home Screen</Text>
+      {/* TODO: Change the Home Screen message */}
+      <Text>Open up 'src/App.tsx' to start working on your app!</Text>
       {/* TODO: Modify the button text */}
-      <Button 
-        title="Start Exploring" // Change this text
-        onPress={() => navigation.navigate('Updates')}
-      />
+      <Button screen="Profile" params={{ user: 'jane' }}>
+        Go to Profile
+      </Button>
+      <Button screen="Settings">Go to Settings</Button>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
+    alignItems: 'center',
+    gap: 10,
   },
 });
-
-export default Home;
-```
 
 ---
 
@@ -123,42 +114,27 @@ export default Home;
 ✅ Change the error message text.  
 ✅ Modify the "Go Back" button label.  
 
-```tsx
-import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import { Text, Button } from '@react-navigation/elements';
+import { StyleSheet, View } from 'react-native';
 
-const NotFound = ({ navigation }) => {
+export function NotFound() {
   return (
     <View style={styles.container}>
-      {/* TODO: Change the error message */}
-      <Text style={styles.title}>Oops! This page does not exist.</Text>
-
-      {/* TODO: Modify the button text */}
-      <Button 
-        title="Return Home" // Change this label
-        onPress={() => navigation.navigate('Home')}
-      />
+      {/* TODO: Change the not found message */}
+      <Text>404</Text>
+      <Button screen="HomeTabs">Go to Home</Button>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: 'red',
-    marginBottom: 15,
+    alignItems: 'center',
+    gap: 10,
   },
 });
-
-export default NotFound;
-```
 
 ---
 
@@ -168,62 +144,33 @@ export default NotFound;
 ✅ Modify the settings button label.  
 
 ```tsx
-import React from 'react';
-import { View, Text, Button, Image, StyleSheet } from 'react-native';
+import { Text } from '@react-navigation/elements';
+import { StaticScreenProps } from '@react-navigation/native';
+import { StyleSheet, View } from 'react-native';
 
-const Profile = ({ navigation }) => {
+type Props = StaticScreenProps<{
+  user: string;
+}>;
+
+export function Profile({ route }: Props) {
   return (
     <View style={styles.container}>
       {/* TODO: Add a profile image */}
-      <Image 
-        source={{ uri: 'https://your-image-url.com/profile.jpg' }} // Replace with an actual image URL
-        style={styles.profileImage}
-      />
-
-      <Text style={styles.title}>User Profile</Text>
-
-      {/* TODO: Modify the update text */}
-      <Text style={styles.updateText}>
-        Your latest updates are available here. Check them out!
-      </Text>
-
-      {/* TODO: Modify the button text */}
-      <Button 
-        title="Edit Preferences" // Change this label
-        color="blue"
-        onPress={() => navigation.navigate('Settings')}
-      />
+      <Text>{route.params.user}'s Profile</Text>
+      {/* TODO: Add text description */}
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  profileImage: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    marginBottom: 20,
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  updateText: {
-    fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 20,
-    paddingHorizontal: 20,
+    alignItems: 'center',
+    gap: 10,
   },
 });
 
-export default Profile;
 ```
 
 ---
@@ -233,50 +180,31 @@ export default Profile;
 ✅ Modify the "Save" button text.  
 
 ```tsx
-import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
 
-const Settings = () => {
+import { Text } from '@react-navigation/elements';
+import { StyleSheet, View } from 'react-native';
+
+export function Settings() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Settings</Text>
-
-      {/* TODO: Modify the description text */}
-      <Text style={styles.description}>
-        Adjust your preferences to personalize your experience.
-      </Text>
-
-      {/* TODO: Modify the button text */}
-      <Button 
-        title="Apply Changes" // Change "Save" to "Apply Changes"
-        color="green"
-        onPress={() => alert('Settings Applied!')}
-      />
+     {/* TODO: Modify the description text and add a styles*/}
+      <Text>Settings Screen</Text>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#f0f0f0',
+    alignItems: 'center',
+    gap: 10,
   },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 20,
-  },
-  description: {
-    fontSize: 16,
-    textAlign: 'center',
-    marginBottom: 20,
-    paddingHorizontal: 20,
+  row: {
+    flexDirection: 'row',
+    gap: 10,
   },
 });
-
-export default Settings;
 ```
 
 ---
@@ -286,42 +214,30 @@ export default Settings;
 ✅ Modify the update list text.  
 
 ```tsx
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { Text } from '@react-navigation/elements';
+import { StyleSheet, View } from 'react-native';
 
-const Updates = () => {
+export function Updates() {
   return (
     <View style={styles.container}>
       {/* TODO: Modify the title */}
-      <Text style={styles.title}>Latest Updates</Text>
-
-      {/* TODO: Modify the update list */}
-      <Text style={styles.updateText}>✔️ Feature A has been added!</Text>
-      <Text style={styles.updateText}>✔️ Bug fixes and improvements.</Text>
-      <Text style={styles.updateText}>✔️ Dark mode is now available.</Text>
+      <Text>Updates Screen</Text>
+      {/* TODO: Add the update list */}
+      <Text>✔️ Feature A has been added!</Text>
+      <Text>✔️ Bug fixes and improvements.</Text>
+      <Text>✔️ Dark mode is now available.</Text>
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  updateText: {
-    fontSize: 16,
-    marginBottom: 5,
+    alignItems: 'center',
+    gap: 10,
   },
 });
-
-export default Updates;
 ```
 
 ---
